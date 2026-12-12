@@ -36,7 +36,7 @@ const handlePhotoChange=async e=>{
  const status=$('ocrstatus');let worker;
  try{
   if(!window.Tesseract||!Tesseract.createWorker)throw new Error('文字認識エンジンを読み込めません。ページを再読み込みしてね。');
-  if(!/^image\/\//.test(file.type))throw new Error('画像ファイルを選んでね。');
+  if(!file.type.startsWith('image/'))throw new Error('画像ファイルを選んでね。');
   status.textContent='写真の明るさと文字を補正中…';
   const processed=await prepareOCRImage(file);
   status.textContent='日本語・英語の認識エンジンを準備中…（初回は時間がかかるよ）';
