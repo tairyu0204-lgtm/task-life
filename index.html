@@ -25,7 +25,7 @@ const KEY='tasklife_v3';const fresh=()=>({tasks:[],xp:0,coins:0,total:0,friends:
  const threshold=Math.max(95,Math.min(185,min+(max-min)*.58));
  for(let i=0;i<px.length;i+=4){
   const y=.299*px[i]+.587*px[i+1]+.114*px[i+2];
-  const v=y>threshold?28:245;
+  const v=y>threshold?245:28;
   px[i]=px[i+1]=px[i+2]=v;px[i+3]=255;
  }
  ctx.putImageData(img,0,0);
@@ -36,7 +36,7 @@ const handlePhotoChange=async e=>{
  const status=$('ocrstatus');let worker;
  try{
   if(!window.Tesseract||!Tesseract.createWorker)throw new Error('文字認識エンジンを読み込めません。ページを再読み込みしてね。');
-  if(!/^image\\//.test(file.type))throw new Error('画像ファイルを選んでね。');
+  if(!/^image\/\//.test(file.type))throw new Error('画像ファイルを選んでね。');
   status.textContent='写真の明るさと文字を補正中…';
   const processed=await prepareOCRImage(file);
   status.textContent='日本語・英語の認識エンジンを準備中…（初回は時間がかかるよ）';
