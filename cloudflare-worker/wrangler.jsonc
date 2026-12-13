@@ -1,0 +1,1 @@
+{"$schema":"https://developers.cloudflare.com/workers/wrangler/config-schema.json","name":"task-life-image-reader","main":"worker.js","compatibility_date":"2026-12-13","workers_dev":true}
